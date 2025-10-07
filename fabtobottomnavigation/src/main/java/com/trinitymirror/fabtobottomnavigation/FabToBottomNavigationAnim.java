@@ -1,22 +1,20 @@
-package com.trinitymirror.fabtobottomnavigationsample;
+package com.trinitymirror.fabtobottomnavigation;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.os.Build;
-import android.support.annotation.RequiresApi;
-import android.support.design.widget.BottomNavigationView;
-import android.support.design.widget.FloatingActionButton;
-import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewAnimationUtils;
 
-import com.trinitymirror.fabtobottomnavigationsample.util.AnimUtils;
-import com.trinitymirror.fabtobottomnavigationsample.util.AnimatorPath;
-import com.trinitymirror.fabtobottomnavigationsample.util.PathEvaluator;
-import com.trinitymirror.fabtobottomnavigationsample.util.PathPoint;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.trinitymirror.fabtobottomnavigation.util.AnimUtils;
+import com.trinitymirror.fabtobottomnavigation.util.AnimatorPath;
+import com.trinitymirror.fabtobottomnavigation.util.PathEvaluator;
+import com.trinitymirror.fabtobottomnavigation.util.PathPoint;
 
 public class FabToBottomNavigationAnim {
 
@@ -27,14 +25,14 @@ public class FabToBottomNavigationAnim {
     private static final int ANIM_REVERSE_PATH_DELAY = 100;
 
     private final FloatingActionButton fabView;
-    private final BottomNavigationView navigationView;
+    private final View navigationView;
     private float fabMargin;
 
     private AnimatorSet showAnimatorSet;
     private AnimatorSet hideAnimatorSet;
 
     public FabToBottomNavigationAnim(
-            FloatingActionButton fabView, BottomNavigationView navigationView) {
+            FloatingActionButton fabView, View navigationView) {
         this.fabView = fabView;
         this.navigationView = navigationView;
         this.fabMargin = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
@@ -104,11 +102,7 @@ public class FabToBottomNavigationAnim {
         Animator anim;
 
         // Check if the runtime version is at least Lollipop
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            anim = createCircularRevealLollipop(navigationView);
-        } else {
-            anim = ObjectAnimator.ofFloat(navigationView, "alpha", 0f, 1f);
-        }
+        anim = createCircularRevealLollipop(navigationView);
 
         anim.setDuration(ANIM_CIRCULAR_REVEAL_DURATION);
         anim.setStartDelay(ANIM_CIRCULAR_REVEAL_DELAY);
@@ -124,7 +118,6 @@ public class FabToBottomNavigationAnim {
         return anim;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private static Animator createCircularRevealLollipop(View myView) {
         Animator anim;// get the center for the clipping circle
         int cx = 2 * (myView.getWidth() / 3);
@@ -140,7 +133,7 @@ public class FabToBottomNavigationAnim {
     }
 
 
-    private Animator createCurvedPath(final View fabView, BottomNavigationView navigationView) {
+    private Animator createCurvedPath(final View fabView, View navigationView) {
         float fabDestinationX = -navigationView.getWidth() / 3f + fabView.getWidth() / 2;
 
         AnimatorPath path = new AnimatorPath();
@@ -175,11 +168,7 @@ public class FabToBottomNavigationAnim {
         Animator anim;
 
         // Check if the runtime version is at least Lollipop
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            anim = createReverseCircularRevealLollipop(navigationView);
-        } else {
-            anim = ObjectAnimator.ofFloat(navigationView, "alpha", 1f, 0f);
-        }
+        anim = createReverseCircularRevealLollipop(navigationView);
 
         anim.setDuration(ANIM_REVERSE_CIRCULAR_REVEAL_DURATION);
         anim.addListener(new AnimatorListenerAdapter() {
@@ -191,7 +180,6 @@ public class FabToBottomNavigationAnim {
         return anim;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     private static Animator createReverseCircularRevealLollipop(View myView) {
         Animator anim;// get the center for the clipping circle
         int cx = 2 * (myView.getWidth() / 3);
@@ -205,7 +193,7 @@ public class FabToBottomNavigationAnim {
         return anim;
     }
 
-    private Animator createReverseCurvedPath(final View fabView, final BottomNavigationView navigationView) {
+    private Animator createReverseCurvedPath(final View fabView, final View navigationView) {
         float fabDestinationX = -navigationView.getWidth() / 3f + fabView.getWidth() / 2;
 
         AnimatorPath path = new AnimatorPath();
